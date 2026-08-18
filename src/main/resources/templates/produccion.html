@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Producción - Cultidata</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f7;
+            margin: 0;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .formulario {
+            width: 400px;
+            max-width: 90%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        .boton-lista {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #2e7d32;
+            text-decoration: none;
+        }
+
+        #mensaje {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Cultidata</h1>
+
+    <h2>Registro de Producción</h2>
+
+</header>
+
+<div class="formulario">
+
+    <form id="formProduccion">
+
+        <label>Producto:</label>
+
+        <input type="text"
+               id="producto"
+               required>
+
+        <label>Variedad:</label>
+
+        <input type="text"
+               id="variedad"
+               required>
+
+        <label>Cantidad:</label>
+
+        <input type="number"
+               id="cantidad"
+               step="0.01"
+               required>
+
+        <label>Unidad:</label>
+
+        <select id="unidad" required>
+
+            <option value="">Seleccione una unidad</option>
+
+            <option value="kg">
+                Kilogramos
+            </option>
+
+            <option value="ton">
+                Toneladas
+            </option>
+
+            <option value="bultos">
+                Bultos
+            </option>
+
+        </select>
+
+        <label>Fecha:</label>
+
+        <input type="date"
+               id="fecha"
+               required>
+
+        <label>Precio:</label>
+
+        <input type="number"
+               id="precio"
+               step="0.01"
+               required>
+
+        <button type="submit">
+            Guardar producción
+        </button>
+
+    </form>
+
+    <p id="mensaje"></p>
+
+    <a href="/produccion/lista"
+       class="boton-lista">
+        Ver lista de producciones
+    </a>
+
+</div>
+
+<script>
+
+    document.getElementById("formProduccion")
+        .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const produccion = {
+
+            producto: document.getElementById("producto").value,
+
+            variedad: document.getElementById("variedad").value,
+
+            cantidad: parseFloat(
+                document.getElementById("cantidad").value
+            ),
+
+            unidad: document.getElementById("unidad").value,
+
+            fecha: document.getElementById("fecha").value,
+
+            precio: parseFloat(
+                document.getElementById("precio").value
+            )
+        };
+
+        fetch("/produccion", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(produccion)
+
+        })
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Error HTTP: " + response.status);
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("mensaje").textContent =
+                "Producción registrada correctamente. ID: " + data.id;
+
+            document.getElementById("formProduccion").reset();
+
+        })
+
+        .catch(error => {
+
+            document.getElementById("mensaje").textContent =
+                "Error al registrar la producción.";
+
+            console.error(error);
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>

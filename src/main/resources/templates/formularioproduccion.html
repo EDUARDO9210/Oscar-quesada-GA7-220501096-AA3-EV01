@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Producción - Cultidata</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f7;
+            margin: 0;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .formulario {
+            width: 400px;
+            max-width: 90%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        .volver {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #2e7d32;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Cultidata</h1>
+
+    <h2>Registro de Producción</h2>
+
+</header>
+
+<div class="formulario">
+
+    <form th:action="@{/produccion/guardar}"
+          th:object="${produccion}"
+          method="post">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <label>Producto</label>
+
+        <input type="text"
+               th:field="*{producto}"
+               placeholder="Ej: Papa"
+               required>
+
+        <label>Variedad</label>
+
+        <input type="text"
+               th:field="*{variedad}"
+               placeholder="Ej: Pastusa"
+               required>
+
+        <label>Cantidad</label>
+
+        <input type="number"
+               step="0.01"
+               th:field="*{cantidad}"
+               required>
+
+        <label>Unidad</label>
+
+        <select th:field="*{unidad}" required>
+
+            <option value="">Seleccione</option>
+
+            <option value="kg">Kilogramos</option>
+
+            <option value="ton">Toneladas</option>
+
+            <option value="bultos">Bultos</option>
+
+        </select>
+
+        <label>Fecha</label>
+
+        <input type="date"
+               th:field="*{fecha}"
+               required>
+
+        <label>Precio</label>
+
+        <input type="number"
+               step="0.01"
+               th:field="*{precio}"
+               required>
+
+        <button type="submit">
+            Guardar producción
+        </button>
+
+    </form>
+
+    <a href="/produccion/lista" class="volver">
+        Ver lista de producciones
+    </a>
+
+</div>
+
+</body>
+
+</html>
